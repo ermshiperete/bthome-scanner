@@ -33,7 +33,6 @@ hciconfig
 ## Install
 
 ```bash
-cd /home/eberhard/Projects/TrashBin/bthome-shelly
 npm install
 ```
 

@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-'use strict';
-
-const noble = require('@abandonware/noble');
-
 /**
  * BTHome v2 BLE listener.
  *
@@ -20,6 +16,10 @@ const noble = require('@abandonware/noble');
  * BTHome v2 spec: https://bthome.io/format/
  * Reference parser tests: https://github.com/Bluetooth-Devices/bthome-ble/blob/V2/tests/test_parser_v2.py
  */
+
+'use strict';
+
+const noble = require('@abandonware/noble');
 
 /** BTHome service UUID (16-bit), stored reversed as D2FC in the advertisement. */
 const BTHOME_SERVICE_UUID = 'fcd2';
@@ -350,7 +350,7 @@ function parseBthome(data) {
         const cmdName = COMMAND_EVENTS[opcode] || `unknown_${opcode}`;
         const args = raw.subarray(2, 2 + argLen).toString('hex');
         value = { command: cmdName, args };
-        display = formatCommandValue(cmdName, args ? args : null);
+        display = formatCommandValue(cmdName, args || null);
         break;
       }
       case 'dimmer_event': {
@@ -458,10 +458,8 @@ function formatMeasurement(m) {
 /** Print a single parsed BTHome advertisement to the console. */
 function printAdvertisement(peripheral, serviceData) {
   const now = new Date().toISOString();
-  const address = peripheral.address;
-  const addressType = peripheral.addressType;
-  const rssi = peripheral.rssi;
-  const name = peripheral.advertisement.localName || '(no name)';
+  const { address, addressType, rssi, advertisement } = peripheral;
+  const name = advertisement.localName || '(no name)';
 
   const parsed = parseBthome(serviceData);
 
@@ -470,6 +468,7 @@ function printAdvertisement(peripheral, serviceData) {
   console.log(`  name     : ${name}`);
   console.log(`  rssi     : ${rssi} dBm`);
   console.log(`  device   : ${deviceInfoString(parsed)}`);
+  console.log(`  raw      : ${serviceData.toString('hex')}`);
 
   if (parsed.measurements.length === 0) {
     console.log('  measurements: (none parsed)');
