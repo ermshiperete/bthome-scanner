@@ -286,7 +286,7 @@ function formatCommandValue(cmdName, argLenHex) {
 /**
  * Parse a BTHome service-data buffer into a list of measurements.
  *
- * Layout: [UUID: 2 bytes][device_info: 1 byte][measurement: object_id + value...]
+ * Layout: [device_info: 1 byte][measurement: object_id + value...]
  */
 function parseBthome(data) {
   const result = {
@@ -299,8 +299,7 @@ function parseBthome(data) {
 
   if (data.length < 3) return result;
 
-  // Skip UUID (2 bytes) - noble already filtered by service UUID
-  let offset = 2;
+  let offset = 0;
 
   // Device information byte
   const deviceInfo = data.readUInt8(offset);
@@ -491,7 +490,7 @@ async function main() {
     if (state === 'poweredOn') {
       console.log('Bluetooth adapter powered on. Scanning for BTHome devices...');
       // Scan for all services so we can see service data; filter for BTHome manually.
-      noble.startScanning([], false);
+      noble.startScanning([], true);
     } else {
       console.error(`Bluetooth adapter state: ${state}`);
       if (state === 'poweredOff') {
