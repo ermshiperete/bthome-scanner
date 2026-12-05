@@ -1,0 +1,28 @@
+{
+  "name": "bthome-listener",
+  "version": "1.0.0",
+  "description": "Listen for BTHome BLE advertisement packets and output them to the console",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:sudo": "sudo node index.js"
+  },
+  "keywords": [
+    "bthome",
+    "ble",
+    "bluetooth",
+    "shelly",
+    "sensors"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@abandonware/noble": "^1.9.2-26"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "allowScripts": {
+    "@abandonware/noble@1.9.2-26": true
+  }
+}
